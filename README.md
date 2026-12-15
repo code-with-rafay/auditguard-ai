@@ -2,10 +2,11 @@
 
 > **Built for GenHacks 2026** · Turning complex B2B contracts and vendor invoices into evidence-grounded financial decisions in seconds.
 
-![Python 3.10+](https://shields.io)
-![Streamlit Executive UI](https://shields.io)
-![Google Gemini](https://shields.io)
-![Plotly Analytics](https://shields.io)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Streamlit Executive UI](https://img.shields.io/badge/Streamlit-Executive%20UI-FF4B4B?logo=streamlit&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini-gemini--3.5--flash--lite-4285F4?logo=google&logoColor=white)
+![Plotly Analytics](https://img.shields.io/badge/Plotly-Interactive%20Analytics-3F4F75?logo=plotly&logoColor=white)
+
 
 ---
 
