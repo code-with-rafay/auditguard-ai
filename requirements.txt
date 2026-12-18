@@ -3,3 +3,4 @@ google-genai
 pydantic
 plotly
 pypdf
+python-dotenv
