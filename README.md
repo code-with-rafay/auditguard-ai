@@ -18,7 +18,7 @@ Manual line-by-line invoice auditing does not scale, while **single-prompt AI ap
 
 ## The Solution: 4-Agent Adversarial Architecture
 
-**AuditGuard AI** replaces single-prompt guesswork with a coordinated **4-agent adversarial pipeline** powered by `gemini-3.8-flash` (using native Pydantic JSON schemas and thinking budgets) paired with **deterministic Python financial scoring**:
+**AuditGuard AI** replaces single-prompt guesswork with a coordinated **4-agent adversarial pipeline** powered by `gemini-3.5-flash-lite` (using native Pydantic JSON schemas and thinking budgets) paired with **deterministic Python financial scoring**:
 
 ```text
 Contract + Invoice (PDF / TXT)
@@ -53,7 +53,7 @@ Contract + Invoice (PDF / TXT)
 - **Adversarial Cross-Examination:** Agent 3 acts as the vendor's devil's advocate, attempting to disprove every allegation from Agent 2 against the raw contract and invoice text before any finding reaches the CFO dashboard.
 - **Machine-Verified Quotes:** Every surviving finding's contract clause and invoice evidence quotes are programmatically checked against the source documents; ungrounded quotes incur a confidence penalty, and weak findings (`< 30%` confidence) are automatically rejected.
 - **Deterministic Financial Math:** LLMs never compute final dollar totals. Python recomputes `overcharge_amount = billed_amount - allowed_amount`, guards against line-level double counting, and calculates the `0–100` risk score transparently.
-- **Automatic Model Failover:** Seamlessly falls back across `gemini-3.8-flash` and `gemini-3.5-flash` on 503 API traffic spikes.
+- **Automatic Model Failover:** Seamlessly falls back across `gemini-3.5-flash-lite` and `gemini-3.5-flash` on 503 API traffic spikes.
 - **Grounded Executive Prose:** Every dollar figure in Agent 4's executive summary and dispute email is verified against known invoice and audit amounts—falling back to a deterministic template if an unrecognized figure appears.
 
 ---
@@ -163,7 +163,7 @@ auditguard-ai/
 
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **LLM & Reasoning** | Google Gemini (`gemini-3.8-flash`) | Structured JSON rule extraction, line-item auditing, adversarial critique, and CFO prose |
+| **LLM & Reasoning** | Google Gemini (`gemini-3.5-flash-lite`) | Structured JSON rule extraction, line-item auditing, adversarial critique, and CFO prose |
 | **Schema Validation** | Pydantic | Strict typed output schemas across all 4 agents |
 | **Web Interface** | Streamlit | Executive dashboard, Midnight/Light themes, file intake, and live pipeline progress |
 | **Data & Visuals** | Pandas, Plotly | Findings tables, category exposure breakdowns, and interactive financial charts |
