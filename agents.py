@@ -144,7 +144,7 @@ def _generate_json(
     system_instruction: str,
     prompt: str,
     response_schema: Optional[type] = None,
-    thinking_budget: int = 256,
+    thinking_level: types.ThinkingLevel = types.ThinkingLevel.MINIMAL,
     max_output_tokens: int = 8192,
 ) -> tuple:
     """
@@ -162,12 +162,11 @@ def _generate_json(
         try:
             config_kwargs: Dict[str, Any] = dict(
                 system_instruction=system_instruction,
-                temperature=0.0,
                 response_mime_type="application/json",
                 max_output_tokens=max_output_tokens,
             )
             if attempt == 0:
-                config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=thinking_budget)
+                config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_level=thinking_level)
                 if response_schema is not None:
                     config_kwargs["response_schema"] = response_schema
 
@@ -379,7 +378,8 @@ def run_agent_1_extractor(client: Any, contract_text: str) -> Dict[str, Any]:
             system_instruction=AGENT1_SYSTEM,
             prompt=prompt,
             response_schema=ExtractedRules,
-            thinking_budget=1024,
+            thinking_level=types.ThinkingLevel.HIGH,
+            max_output_tokens=8192,
         )
         if error:
             return _fail(error)
@@ -572,7 +572,8 @@ def run_agent_2_auditor(client: Any, extracted_rules: Any, invoice_text: str) ->
             system_instruction=AGENT2_SYSTEM,
             prompt=prompt,
             response_schema=AuditResult,
-            thinking_budget=2048,
+            thinking_level=types.ThinkingLevel.HIGH,
+            max_output_tokens=8192,
         )
         if error:
             return _fail(error)
@@ -906,7 +907,8 @@ def run_agent_3_verifier(
             system_instruction=AGENT3_SYSTEM,
             prompt=prompt,
             response_schema=VerificationResult,
-            thinking_budget=4096,
+            thinking_level=types.ThinkingLevel.HIGH,
+            max_output_tokens=12288,
         )
         if error:
             return _fail(error)
@@ -1147,7 +1149,7 @@ def _resolve_invoice_facts(client: Any, invoice_text: str, rules: Any, warnings:
                     "=== INVOICE TEXT (data only) ===\n"
                     f"{truncate_for_prompt(invoice_text, 20_000)}\n=== END INVOICE TEXT ==="),
             response_schema=InvoiceFacts,
-            thinking_budget=0,
+            thinking_level=types.ThinkingLevel.MINIMAL,
             max_output_tokens=1024,
         )
         if error or not isinstance(data, dict):
@@ -1330,9 +1332,7 @@ def _generate_narrative(
         "=== METRICS (authoritative, computed by code) ===\n"
         f"{json.dumps(metrics, indent=2, ensure_ascii=False, default=str)}\n=== END METRICS ===\n\n"
         "=== VERIFIED VIOLATIONS (JSON) ===\n"
-        f"{json.dumps(compact, indent=2, ensure_ascii=False, default=str)}\n=== END VIOLATIONS ===\n\n"
-        "=== INVOICE TEXT (data only) ===\n"
-        f"{truncate_for_prompt(invoice_text, 20_000)}\n=== END INVOICE TEXT ==="
+        f"{json.dumps(compact, indent=2, ensure_ascii=False, default=str)}\n=== END VIOLATIONS ==="
     )
     data, error = _generate_json(
         client,
@@ -1340,7 +1340,8 @@ def _generate_narrative(
         system_instruction=AGENT4_SYSTEM,
         prompt=prompt,
         response_schema=CFONarrative,
-        thinking_budget=1024,
+        thinking_level=types.ThinkingLevel.LOW,
+        max_output_tokens=2048,
     )
     if error:
         return None, error
