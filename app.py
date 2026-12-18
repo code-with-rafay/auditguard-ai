@@ -204,11 +204,13 @@ def show_auth_screen() -> None:
                 else:
                     st.error(message)
     st.divider()
-    if st.button("Continue as guest · Judge / Demo access", use_container_width=True):
+    def _enter_guest_mode() -> None:
         st.session_state.auth_user = "guest"
         st.session_state.auth_mode = "guest"
         st.session_state.guest_history = []
-        st.rerun()
+        st.query_params["session"] = "guest"
+
+    st.button("Continue as guest · Judge / Demo access", on_click=_enter_guest_mode, use_container_width=True)
     st.caption("Guest history is kept only for this browser session. Create an account to keep history on this computer.")
 
 
@@ -236,9 +238,14 @@ def apply_theme(theme_name: str) -> None:
         --ag-shadow: SHADOW;
     }
     html, body, [data-testid="stAppViewContainer"], .stApp,
-    [data-testid="stMain"], [data-testid="stMainBlockContainer"] {
+    [data-testid="stMain"], [data-testid="stMainBlockContainer"],
+    [data-stale="true"], .stApp [data-stale="true"],
+    [data-testid="stSidebar"] [data-stale="true"] {
         background: var(--ag-bg) !important;
         color: var(--ag-text) !important;
+        opacity: 1 !important;
+        transition: none !important;
+        animation: none !important;
     }
     [data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
         background: var(--ag-sidebar) !important;
@@ -483,6 +490,10 @@ for auth_key, auth_default in {"auth_user": None, "auth_mode": None, "guest_hist
     if auth_key not in st.session_state:
         st.session_state[auth_key] = auth_default
 
+if not st.session_state.auth_user and st.query_params.get("session") == "guest":
+    st.session_state.auth_user = "guest"
+    st.session_state.auth_mode = "guest"
+
 apply_theme(st.session_state.get("ui_theme", "Midnight"))
 if not st.session_state.auth_user:
     show_auth_screen()
@@ -515,11 +526,13 @@ with st.sidebar:
         st.info("Guest access · Judge / Demo")
     else:
         st.success(f"Signed in as **{current_user}**")
-    if st.button("Log out", key="logout_button", use_container_width=True):
+    def _logout_user() -> None:
         clear_workspace()
         for key in ("auth_user", "auth_mode", "guest_history"):
             st.session_state.pop(key, None)
-        st.rerun()
+        st.query_params.clear()
+
+    st.button("Log out", key="logout_button", on_click=_logout_user, use_container_width=True)
     st.markdown("---")
     st.markdown("#### Workspace")
     theme_name = st.selectbox("Appearance", ["Midnight", "Light"], index=0, key="ui_theme")
@@ -574,8 +587,6 @@ with st.sidebar:
     st.markdown("---")
     st.caption("AuditGuard AI · Multi-agent contract and invoice review")
     st.caption("Keep API keys private. Never commit your .env file to source control.")
-
-apply_theme(theme_name)
 
 # ---------------------------------------------------------------------------
 # Main header
