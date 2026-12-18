@@ -250,7 +250,7 @@ def apply_theme(theme_name: str) -> None:
         transition: none !important;
         animation: none !important;
     }
-    [data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
+    section[data-testid="stSidebar"], [data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
         background: var(--ag-sidebar) !important;
         border-right: 1px solid var(--ag-border);
         transition: none !important;
@@ -484,7 +484,12 @@ def make_report_text(result: Dict[str, Any]) -> str:
         lines.append("No verified billing violations were returned.")
     if result.get("warnings"):
         lines.extend(["", "WARNINGS", *[f"- {warning}" for warning in result["warnings"]]])
-    lines.extend(["", "VENDOR DISPUTE DRAFT", safe_text(result.get("dispute_email"))])
+    _rep_email = result.get("dispute_email")
+    if isinstance(_rep_email, dict):
+        _rep_email_txt = f"Subject: {_rep_email.get('subject', '')}\n\n{_rep_email.get('body', '')}".strip()
+    else:
+        _rep_email_txt = safe_text(_rep_email)
+    lines.extend(["", "VENDOR DISPUTE DRAFT", _rep_email_txt])
     return "\n".join(lines)
 
 
@@ -501,10 +506,7 @@ if not st.session_state.auth_user and st.query_params.get("session") == "guest":
 
 apply_theme(st.session_state.get("ui_theme", "Midnight"))
 if not st.session_state.auth_user:
-    with st.sidebar:
-        st.markdown("<div class='ag-brand'><div class='ag-mark'>🛡</div><div><div class='ag-brand-name'>AuditGuard AI</div><div class='ag-brand-sub'>Forensic Audit Suite</div></div></div>", unsafe_allow_html=True)
-        st.markdown("---")
-        st.caption("Sign in or launch Judge / Guest access to begin an audit.")
+    st.markdown("<style>[data-testid='stSidebar'], [data-testid='collapsedControl'] { display: none !important; }</style>", unsafe_allow_html=True)
     show_auth_screen()
     st.stop()
 
