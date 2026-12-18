@@ -275,6 +275,13 @@ def apply_theme(theme_name: str) -> None:
         border-radius: 14px !important;
     }
     [data-testid="stFileUploaderDropzone"] * { color: var(--ag-muted) !important; }
+    [data-testid="stFileUploaderDropzone"] button { background: var(--ag-panel) !important; color: var(--ag-text) !important; border: 1px solid var(--ag-border) !important; }
+    [data-testid="stSidebar"] [data-testid="stAlert"], [data-testid="stSidebar"] [data-testid="stNotification"] {
+        background: var(--ag-panel-alt) !important; color: var(--ag-text) !important; border: 1px solid var(--ag-border) !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stAlert"] *, [data-testid="stSidebar"] [data-testid="stNotification"] * {
+        color: var(--ag-text) !important;
+    }
     .stButton > button, [data-testid="stDownloadButton"] > button {
         border-radius: 10px !important;
         border: 1px solid var(--ag-border) !important;
@@ -470,9 +477,8 @@ for auth_key, auth_default in {"auth_user": None, "auth_mode": None, "guest_hist
     if auth_key not in st.session_state:
         st.session_state[auth_key] = auth_default
 
+apply_theme(st.session_state.get("ui_theme", "Midnight"))
 if not st.session_state.auth_user:
-    theme_name = "Midnight"
-    apply_theme(theme_name)
     show_auth_screen()
     st.stop()
 
