@@ -30,6 +30,76 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# --- FULL UNIFIED LIGHT & DARK THEME ENGINE ---
+_is_light = any(str(v) == "Light" for v in st.session_state.values())
+
+_bg      = "#F8FAFC" if _is_light else "#0B1320"
+_side_bg = "#F1F5F9" if _is_light else "#111C2E"
+_card_bg = "#FFFFFF" if _is_light else "#162236"
+_fg      = "#0F172A" if _is_light else "#F1F5F9"
+_muted   = "#475569" if _is_light else "#94A3B8"
+_border  = "#CBD5E1" if _is_light else "#2B3B55"
+
+st.markdown(f"""<style>
+/* 1. Hide duplicate theme selector inside Streamlit top-right 3-dot menu */
+[data-testid="stMainMenu"] ul[role="menu"] > div:first-child {{
+    display: none !important;
+}}
+
+/* 2. Sync full app background & text with Midnight / Light selection */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
+    background-color: {_bg} !important;
+    color: {_fg} !important;
+}}
+[data-testid="stHeader"] {{
+    background-color: {_bg} !important;
+}}
+[data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {{
+    background-color: {_side_bg} !important;
+    color: {_fg} !important;
+    border-right: 1px solid {_border} !important;
+}}
+
+/* 3. Fix all text, labels, headings, and markdown in both themes */
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp p, .stApp label, .stApp span,
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span {{
+    color: {_fg} !important;
+}}
+.stApp small, [data-testid="stCaptionContainer"] * {{
+    color: {_muted} !important;
+}}
+
+/* 4. Fix sidebar status/info box (Guest access badge), alerts, inputs & upload buttons */
+[data-testid="stSidebar"] [data-testid="stAlert"],
+[data-testid="stSidebar"] [data-testid="stNotification"],
+[data-testid="stSidebar"] div.stAlert,
+[data-testid="stSidebar"] [data-baseweb="notification"] {{
+    background-color: {_card_bg} !important;
+    color: {_fg} !important;
+    border: 1px solid {_border} !important;
+}}
+[data-testid="stSidebar"] [data-testid="stAlert"] *,
+[data-testid="stSidebar"] [data-testid="stNotification"] *,
+[data-testid="stSidebar"] div.stAlert * {{
+    color: {_fg} !important;
+}}
+[data-testid="stFileUploaderDropzone"] {{
+    background-color: {_card_bg} !important;
+    border: 1px dashed {_border} !important;
+}}
+[data-testid="stFileUploaderDropzone"] button,
+[data-testid="stSidebar"] button {{
+    background-color: {_card_bg} !important;
+    color: {_fg} !important;
+    border: 1px solid {_border} !important;
+}}
+[data-baseweb="select"] > div, input, textarea {{
+    background-color: {_card_bg} !important;
+    color: {_fg} !important;
+    border-color: {_border} !important;
+}}
+</style>""", unsafe_allow_html=True)
+
 # --- THEME CONTRAST FIX (Midnight + Light) ---
 _is_light = st.session_state.get("theme", st.session_state.get("appearance", "Midnight")) == "Light"
 if not _is_light:
