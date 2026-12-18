@@ -156,11 +156,10 @@ def _generate_json(
         return None, "Gemini client is not initialised."
 
     last_error = "Unknown error"
-    fallback_models = ["Gemini client is not initialised."
-
-    last_error = "Unknown error"
     fallback_models = [model, "gemini-2.5-flash", "gemini-2.5-flash-lite"]
+    fallback_models = [MODEL_NAME, "gemini-2.5-flash", "gemini-2.5-flash-lite"]
     for attempt in range(MAX_RETRIES + 1):
+        active_model = fallback_models[min(attempt, len(fallback_models) - 1)]
         active_model = fallback_models[min(attempt, len(fallback_models) - 1)]
         try:
             config_kwargs: Dict[str, Any] = dict(
@@ -175,7 +174,7 @@ def _generate_json(
                     config_kwargs["response_schema"] = response_schema
 
             response = client.models.generate_content(
-                model=MODEL_NAME,
+                model=active_model,
                 contents=prompt,
                 config=types.GenerateContentConfig(**config_kwargs),
             )
