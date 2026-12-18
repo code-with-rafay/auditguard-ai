@@ -1,6 +1,6 @@
 # 🛡️ AuditGuard AI — Multi-Agent Contract & Invoice Forensic Auditor
 
-> **Built for GenHacks 2026** · Turning complex B2B contracts and vendor invoices into evidence-grounded financial decisions in seconds.
+> **Built for GenHacks 2026** · **[Live on Deployxa](https://deployxa.online)** · Turning complex B2B contracts and vendor invoices into evidence-grounded financial decisions in seconds.
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit Executive UI](https://img.shields.io/badge/Streamlit-Executive%20UI-FF4B4B?logo=streamlit&logoColor=white)
@@ -53,11 +53,15 @@ Contract + Invoice (PDF / TXT)
 - **Adversarial Cross-Examination:** Agent 3 acts as the vendor's devil's advocate, attempting to disprove every allegation from Agent 2 against the raw contract and invoice text before any finding reaches the CFO dashboard.
 - **Machine-Verified Quotes:** Every surviving finding's contract clause and invoice evidence quotes are programmatically checked against the source documents; ungrounded quotes incur a confidence penalty, and weak findings (`< 30%` confidence) are automatically rejected.
 - **Deterministic Financial Math:** LLMs never compute final dollar totals. Python recomputes `overcharge_amount = billed_amount - allowed_amount`, guards against line-level double counting, and calculates the `0–100` risk score transparently.
+- **Automatic Model Failover:** Seamlessly falls back across `gemini-3.5-flash-lite`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite` on 503 API traffic spikes.
 - **Grounded Executive Prose:** Every dollar figure in Agent 4's executive summary and dispute email is verified against known invoice and audit amounts—falling back to a deterministic template if an unrecognized figure appears.
 
 ---
 
 ## Quick Start
+
+### Live Demo
+Open **[auditguard-ai.deployxa.online](https://deployxa.online)** directly in your browser.
 
 ### Prerequisites
 - Python 3.10+
@@ -142,6 +146,7 @@ auditguard-ai/
 ├── sample-docs/
 │   ├── sample-contract.pdf
 │   └── sample-invoice.pdf
+├── Dockerfile          # Container build config for Deployxa cloud deployment
 ├── agents.py           # 4-Agent Gemini pipeline & deterministic financial scoring engine
 ├── app.py              # Streamlit executive UI, Plotly charts, auth, and report exports
 ├── requirements.txt    # Python dependencies
@@ -161,6 +166,7 @@ auditguard-ai/
 | **Web Interface** | Streamlit | Executive dashboard, Midnight/Light themes, file intake, and live pipeline progress |
 | **Data & Visuals** | Pandas, Plotly | Findings tables, category exposure breakdowns, and interactive financial charts |
 | **Document Parsing** | `pypdf` | Searchable PDF and plain-text extraction with page markers |
+| **Cloud Hosting** | Docker & Deployxa | Containerized live deployment (`auditguard-ai.deployxa.online`) |
 | **Authentication** | `hashlib` (PBKDF2-SHA256) | Local account management and session-isolated Judge/Guest access |
 
 ---
