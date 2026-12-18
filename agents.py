@@ -43,9 +43,9 @@ from utils import format_currency, parse_json_safely, truncate_for_prompt
 
 logger = logging.getLogger("auditguard.agents")
 
-MODEL_NAME = "gemini-3.8-flash"
-MAX_RETRIES = 4                  # => up to 3 attempts per agent call
-RETRY_BACKOFF_SECONDS = 2.0      # 1.5s, 3s, ...
+MODEL_NAME = "gemini-3.5-flash-lite"
+MAX_RETRIES = 2                  # => up to 3 attempts per agent call
+RETRY_BACKOFF_SECONDS = 0.8      # 1.5s, 3s, ...
 MAX_INPUT_CHARS = 80_000
 
 
@@ -156,7 +156,7 @@ def _generate_json(
         return None, "Gemini client is not initialised."
 
     last_error = "Unknown error"
-    fallback_models = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"]
+    fallback_models = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]
     for attempt in range(MAX_RETRIES + 1):
         active_model = fallback_models[min(attempt, len(fallback_models) - 1)]
         try:
@@ -405,7 +405,7 @@ def run_agent_1_extractor(client: Any, contract_text: str) -> Dict[str, Any]:
             system_instruction=AGENT1_SYSTEM,
             prompt=prompt,
             response_schema=ExtractedRules,
-            thinking_budget=1024,
+            thinking_budget=512,
             max_output_tokens=8192,
         )
         if error:
@@ -599,7 +599,7 @@ def run_agent_2_auditor(client: Any, extracted_rules: Any, invoice_text: str) ->
             system_instruction=AGENT2_SYSTEM,
             prompt=prompt,
             response_schema=AuditResult,
-            thinking_budget=1024,
+            thinking_budget=512,
             max_output_tokens=8192,
         )
         if error:
@@ -934,7 +934,7 @@ def run_agent_3_verifier(
             system_instruction=AGENT3_SYSTEM,
             prompt=prompt,
             response_schema=VerificationResult,
-            thinking_budget=1024,
+            thinking_budget=512,
             max_output_tokens=12288,
         )
         if error:
