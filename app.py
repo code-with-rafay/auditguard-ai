@@ -36,7 +36,10 @@ USERS_FILE = BASE_DIR / "users.json"
 HISTORY_FILE = BASE_DIR / "audit_history.json"
 PBKDF2_ITERATIONS = 200_000
 MAX_HISTORY = 50
-DEMO = load_demo_data()
+@st.cache_data
+def _get_demo():
+    return load_demo_data()
+DEMO = _get_demo()
 
 STAGES = [
     ("agent_1_extractor", "Policy & Contract Extractor"),
@@ -250,6 +253,8 @@ def apply_theme(theme_name: str) -> None:
     [data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
         background: var(--ag-sidebar) !important;
         border-right: 1px solid var(--ag-border);
+        transition: none !important;
+        animation: none !important;
     }
     [data-testid="stHeader"] { background: transparent !important; }
     [data-testid="stMainMenu"] ul[role="menu"] > div:first-child { display: none !important; }
@@ -496,6 +501,10 @@ if not st.session_state.auth_user and st.query_params.get("session") == "guest":
 
 apply_theme(st.session_state.get("ui_theme", "Midnight"))
 if not st.session_state.auth_user:
+    with st.sidebar:
+        st.markdown("<div class='ag-brand'><div class='ag-mark'>🛡</div><div><div class='ag-brand-name'>AuditGuard AI</div><div class='ag-brand-sub'>Forensic Audit Suite</div></div></div>", unsafe_allow_html=True)
+        st.markdown("---")
+        st.caption("Sign in or launch Judge / Guest access to begin an audit.")
     show_auth_screen()
     st.stop()
 
