@@ -53,7 +53,7 @@ Contract + Invoice (PDF / TXT)
 - **Adversarial Cross-Examination:** Agent 3 acts as the vendor's devil's advocate, attempting to disprove every allegation from Agent 2 against the raw contract and invoice text before any finding reaches the CFO dashboard.
 - **Machine-Verified Quotes:** Every surviving finding's contract clause and invoice evidence quotes are programmatically checked against the source documents; ungrounded quotes incur a confidence penalty, and weak findings (`< 30%` confidence) are automatically rejected.
 - **Deterministic Financial Math:** LLMs never compute final dollar totals. Python recomputes `overcharge_amount = billed_amount - allowed_amount`, guards against line-level double counting, and calculates the `0–100` risk score transparently.
-- **Automatic Model Failover:** Seamlessly falls back across `gemini-3.5-flash-lite`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite` on 503 API traffic spikes.
+- **Automatic Model Failover:** Seamlessly falls back across `gemini-3.5-flash-lite` and `gemini-3.5-flash` on 503 API traffic spikes.
 - **Grounded Executive Prose:** Every dollar figure in Agent 4's executive summary and dispute email is verified against known invoice and audit amounts—falling back to a deterministic template if an unrecognized figure appears.
 
 ---
@@ -146,6 +146,8 @@ auditguard-ai/
 ├── sample-docs/
 │   ├── sample-contract.pdf
 │   └── sample-invoice.pdf
+├── .streamlit/
+│   └── config.toml     # Default Midnight theme & proxy upload configuration
 ├── Dockerfile          # Container build config for Deployxa cloud deployment
 ├── agents.py           # 4-Agent Gemini pipeline & deterministic financial scoring engine
 ├── app.py              # Streamlit executive UI, Plotly charts, auth, and report exports
