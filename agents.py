@@ -156,7 +156,7 @@ def _generate_json(
         return None, "Gemini client is not initialised."
 
     last_error = "Unknown error"
-    fallback_models = [MODEL_NAME, "gemini-2.5-flash", "gemini-2.5-flash-lite"]
+    fallback_models = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"]
     for attempt in range(MAX_RETRIES + 1):
         active_model = fallback_models[min(attempt, len(fallback_models) - 1)]
         try:
