@@ -275,11 +275,19 @@ def apply_theme(theme_name: str) -> None:
         border-radius: 14px !important;
     }
     [data-testid="stFileUploaderDropzone"] * { color: var(--ag-muted) !important; }
-    [data-testid="stFileUploaderDropzone"] button { background: var(--ag-panel) !important; color: var(--ag-text) !important; border: 1px solid var(--ag-border) !important; }
-    [data-testid="stSidebar"] [data-testid="stAlert"], [data-testid="stSidebar"] [data-testid="stNotification"] {
-        background: var(--ag-panel-alt) !important; color: var(--ag-text) !important; border: 1px solid var(--ag-border) !important;
+    [data-testid="stFileUploaderDropzone"] button,
+    [data-testid="stSidebar"] [data-testid="stAlert"],
+    [data-testid="stSidebar"] [data-testid="stNotification"],
+    [data-testid="stAlert"], [data-testid="stNotification"] {
+        background: var(--ag-panel-alt) !important;
+        color: var(--ag-text) !important;
+        border: 1px solid var(--ag-border) !important;
     }
-    [data-testid="stSidebar"] [data-testid="stAlert"] *, [data-testid="stSidebar"] [data-testid="stNotification"] * {
+    [data-testid="stAlert"] *, [data-testid="stNotification"] * {
+        color: var(--ag-text) !important;
+    }
+    [data-baseweb="popover"] ul, [data-baseweb="menu"] {
+        background: var(--ag-panel) !important;
         color: var(--ag-text) !important;
     }
     .stButton > button, [data-testid="stDownloadButton"] > button {
@@ -389,12 +397,10 @@ def safe_text(value: Any, fallback: str = "Not provided") -> str:
 
 
 def render_brand() -> None:
-    st.markdown(
-        "<div class='ag-brand'><div class='ag-mark'>🛡</div>"
-        "<div><div class='ag-brand-name'>AuditGuard AI</div>"
-        "<div class='ag-brand-sub'>Forensic Audit Suite</div></div></div>",
-        unsafe_allow_html=True,
-    )
+    if st.button("🛡️  AuditGuard AI  ·  New audit", key="brand_new_audit", use_container_width=True):
+        clear_workspace()
+        st.rerun()
+    st.caption("Click logo to restart a fresh audit")
 
 
 def render_stage_status(statuses: Dict[str, str], details: Dict[str, str]) -> None:
