@@ -1,6 +1,6 @@
 # 🛡️ AuditGuard AI — Multi-Agent Contract & Invoice Forensic Auditor
 
-> **Built for GenHacks 2026** · **[Live on Deployxa](https://deployxa.online)** · Turning complex B2B contracts and vendor invoices into evidence-grounded financial decisions in seconds.
+> **Built for GenHacks 2026** · **[Live on Deployxa](https://auditguard-ai.deployxa.online/)** · Turning complex B2B contracts and vendor invoices into evidence-grounded financial decisions in seconds.
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit Executive UI](https://img.shields.io/badge/Streamlit-Executive%20UI-FF4B4B?logo=streamlit&logoColor=white)
@@ -61,7 +61,7 @@ Contract + Invoice (PDF / TXT)
 ## Quick Start
 
 ### Live Demo
-Open **[auditguard-ai.deployxa.online](https://deployxa.online)** directly in your browser.
+Open **[auditguard-ai.deployxa.online](https://auditguard-ai.deployxa.online/)** directly in your browser.
 
 ### Prerequisites
 - Python 3.10+
