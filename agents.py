@@ -45,7 +45,7 @@ logger = logging.getLogger("auditguard.agents")
 
 MODEL_NAME = "gemini-3.5-flash-lite"
 MAX_RETRIES = 2                  # => up to 3 attempts per agent call
-RETRY_BACKOFF_SECONDS = 1.5      # 1.5s, 3s, ...
+RETRY_BACKOFF_SECONDS = 0.5      # 1.5s, 3s, ...
 MAX_INPUT_CHARS = 80_000
 
 
@@ -144,7 +144,7 @@ def _generate_json(
     system_instruction: str,
     prompt: str,
     response_schema: Optional[type] = None,
-    thinking_budget: int = 1024,
+    thinking_budget: int = 256,
     max_output_tokens: int = 8192,
 ) -> tuple:
     """
