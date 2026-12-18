@@ -30,6 +30,38 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# --- THEME CONTRAST FIX (Midnight + Light) ---
+_is_light = st.session_state.get("theme", st.session_state.get("appearance", "Midnight")) == "Light"
+if not _is_light:
+    for _k, _v in st.session_state.items():
+        if _v == "Light":
+            _is_light = True
+            break
+
+_box_bg = "#EEF2F6" if _is_light else "#162236"
+_box_fg = "#0F172A" if _is_light else "#F1F5F9"
+_box_bd = "#CBD5E1" if _is_light else "#2B3B55"
+
+st.markdown(f"""<style>
+[data-testid="stSidebar"] [data-testid="stAlert"],
+[data-testid="stSidebar"] [data-testid="stNotification"],
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] div[style*="background"],
+[data-testid="stSidebar"] div.stAlert {{
+    background-color: {_box_bg} !important;
+    color: {_box_fg} !important;
+    border: 1px solid {_box_bd} !important;
+}}
+[data-testid="stSidebar"] [data-testid="stAlert"] *,
+[data-testid="stSidebar"] [data-testid="stNotification"] * {{
+    color: {_box_fg} !important;
+}}
+[data-testid="stFileUploaderDropzone"] button {{
+    background-color: {_box_bg} !important;
+    color: {_box_fg} !important;
+    border: 1px solid {_box_bd} !important;
+}}
+</style>""", unsafe_allow_html=True)
+
 APP_NAME = "AuditGuard AI"
 BASE_DIR = Path(__file__).resolve().parent
 USERS_FILE = BASE_DIR / "users.json"
