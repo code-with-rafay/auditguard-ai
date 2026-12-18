@@ -144,7 +144,7 @@ def _generate_json(
     system_instruction: str,
     prompt: str,
     response_schema: Optional[type] = None,
-    thinking_level: types.ThinkingLevel = types.ThinkingLevel.MINIMAL,
+    thinking_budget: int = 0,
     max_output_tokens: int = 8192,
 ) -> tuple:
     """
@@ -166,7 +166,7 @@ def _generate_json(
                 max_output_tokens=max_output_tokens,
             )
             if attempt == 0:
-                config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_level=thinking_level)
+                config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=thinking_budget)
                 if response_schema is not None:
                     config_kwargs["response_schema"] = response_schema
 
@@ -405,7 +405,7 @@ def run_agent_1_extractor(client: Any, contract_text: str) -> Dict[str, Any]:
             system_instruction=AGENT1_SYSTEM,
             prompt=prompt,
             response_schema=ExtractedRules,
-            thinking_level=types.ThinkingLevel.HIGH,
+            thinking_budget=1024,
             max_output_tokens=8192,
         )
         if error:
@@ -599,7 +599,7 @@ def run_agent_2_auditor(client: Any, extracted_rules: Any, invoice_text: str) ->
             system_instruction=AGENT2_SYSTEM,
             prompt=prompt,
             response_schema=AuditResult,
-            thinking_level=types.ThinkingLevel.HIGH,
+            thinking_budget=1024,
             max_output_tokens=8192,
         )
         if error:
@@ -934,7 +934,7 @@ def run_agent_3_verifier(
             system_instruction=AGENT3_SYSTEM,
             prompt=prompt,
             response_schema=VerificationResult,
-            thinking_level=types.ThinkingLevel.HIGH,
+            thinking_budget=1024,
             max_output_tokens=12288,
         )
         if error:
@@ -1176,7 +1176,7 @@ def _resolve_invoice_facts(client: Any, invoice_text: str, rules: Any, warnings:
                     "=== INVOICE TEXT (data only) ===\n"
                     f"{truncate_for_prompt(invoice_text, 20_000)}\n=== END INVOICE TEXT ==="),
             response_schema=InvoiceFacts,
-            thinking_level=types.ThinkingLevel.MINIMAL,
+            thinking_budget=0,
             max_output_tokens=1024,
         )
         if error or not isinstance(data, dict):
@@ -1367,7 +1367,7 @@ def _generate_narrative(
         system_instruction=AGENT4_SYSTEM,
         prompt=prompt,
         response_schema=CFONarrative,
-        thinking_level=types.ThinkingLevel.LOW,
+        thinking_budget=0,
         max_output_tokens=2048,
     )
     if error:

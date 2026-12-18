@@ -30,108 +30,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# --- FULL UNIFIED LIGHT & DARK THEME ENGINE ---
-_is_light = any(str(v) == "Light" for v in st.session_state.values())
-
-_bg      = "#F8FAFC" if _is_light else "#0B1320"
-_side_bg = "#F1F5F9" if _is_light else "#111C2E"
-_card_bg = "#FFFFFF" if _is_light else "#162236"
-_fg      = "#0F172A" if _is_light else "#F1F5F9"
-_muted   = "#475569" if _is_light else "#94A3B8"
-_border  = "#CBD5E1" if _is_light else "#2B3B55"
-
-st.markdown(f"""<style>
-/* 1. Hide duplicate theme selector inside Streamlit top-right 3-dot menu */
-[data-testid="stMainMenu"] ul[role="menu"] > div:first-child {{
-    display: none !important;
-}}
-
-/* 2. Sync full app background & text with Midnight / Light selection */
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
-    background-color: {_bg} !important;
-    color: {_fg} !important;
-}}
-[data-testid="stHeader"] {{
-    background-color: {_bg} !important;
-}}
-[data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {{
-    background-color: {_side_bg} !important;
-    color: {_fg} !important;
-    border-right: 1px solid {_border} !important;
-}}
-
-/* 3. Fix all text, labels, headings, and markdown in both themes */
-.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp p, .stApp label, .stApp span,
-[data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span {{
-    color: {_fg} !important;
-}}
-.stApp small, [data-testid="stCaptionContainer"] * {{
-    color: {_muted} !important;
-}}
-
-/* 4. Fix sidebar status/info box (Guest access badge), alerts, inputs & upload buttons */
-[data-testid="stSidebar"] [data-testid="stAlert"],
-[data-testid="stSidebar"] [data-testid="stNotification"],
-[data-testid="stSidebar"] div.stAlert,
-[data-testid="stSidebar"] [data-baseweb="notification"] {{
-    background-color: {_card_bg} !important;
-    color: {_fg} !important;
-    border: 1px solid {_border} !important;
-}}
-[data-testid="stSidebar"] [data-testid="stAlert"] *,
-[data-testid="stSidebar"] [data-testid="stNotification"] *,
-[data-testid="stSidebar"] div.stAlert * {{
-    color: {_fg} !important;
-}}
-[data-testid="stFileUploaderDropzone"] {{
-    background-color: {_card_bg} !important;
-    border: 1px dashed {_border} !important;
-}}
-[data-testid="stFileUploaderDropzone"] button,
-[data-testid="stSidebar"] button {{
-    background-color: {_card_bg} !important;
-    color: {_fg} !important;
-    border: 1px solid {_border} !important;
-}}
-[data-baseweb="select"] > div, input, textarea {{
-    background-color: {_card_bg} !important;
-    color: {_fg} !important;
-    border-color: {_border} !important;
-}}
-</style>""", unsafe_allow_html=True)
-
-# --- THEME CONTRAST FIX (Midnight + Light) ---
-_is_light = st.session_state.get("theme", st.session_state.get("appearance", "Midnight")) == "Light"
-if not _is_light:
-    for _k, _v in st.session_state.items():
-        if _v == "Light":
-            _is_light = True
-            break
-
-_box_bg = "#EEF2F6" if _is_light else "#162236"
-_box_fg = "#0F172A" if _is_light else "#F1F5F9"
-_box_bd = "#CBD5E1" if _is_light else "#2B3B55"
-
-st.markdown(f"""<style>
-[data-testid="stSidebar"] [data-testid="stAlert"],
-[data-testid="stSidebar"] [data-testid="stNotification"],
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] div[style*="background"],
-[data-testid="stSidebar"] div.stAlert {{
-    background-color: {_box_bg} !important;
-    color: {_box_fg} !important;
-    border: 1px solid {_box_bd} !important;
-}}
-[data-testid="stSidebar"] [data-testid="stAlert"] *,
-[data-testid="stSidebar"] [data-testid="stNotification"] * {{
-    color: {_box_fg} !important;
-}}
-[data-testid="stFileUploaderDropzone"] button {{
-    background-color: {_box_bg} !important;
-    color: {_box_fg} !important;
-    border: 1px solid {_box_bd} !important;
-}}
-</style>""", unsafe_allow_html=True)
-
 APP_NAME = "AuditGuard AI"
 BASE_DIR = Path(__file__).resolve().parent
 USERS_FILE = BASE_DIR / "users.json"
@@ -347,6 +245,7 @@ def apply_theme(theme_name: str) -> None:
         border-right: 1px solid var(--ag-border);
     }
     [data-testid="stHeader"] { background: transparent !important; }
+    [data-testid="stMainMenu"] ul[role="menu"] > div:first-child { display: none !important; }
     .block-container { max-width: 1440px; padding-top: 1.7rem; padding-bottom: 4rem; }
     h1, h2, h3, h4 { color: var(--ag-text) !important; letter-spacing: -.025em; }
     p, li, label, [data-testid="stWidgetLabel"] p { color: var(--ag-text) !important; }
@@ -483,10 +382,12 @@ def safe_text(value: Any, fallback: str = "Not provided") -> str:
 
 
 def render_brand() -> None:
-    if st.button("🛡️  AuditGuard AI  ·  New audit", key="brand_new_audit", use_container_width=True):
-        clear_workspace()
-        st.rerun()
-    st.caption("Click the logo to start a fresh audit")
+    st.markdown(
+        "<div class='ag-brand'><div class='ag-mark'>🛡</div>"
+        "<div><div class='ag-brand-name'>AuditGuard AI</div>"
+        "<div class='ag-brand-sub'>Forensic Audit Suite</div></div></div>",
+        unsafe_allow_html=True,
+    )
 
 
 def render_stage_status(statuses: Dict[str, str], details: Dict[str, str]) -> None:
@@ -609,7 +510,7 @@ with st.sidebar:
         st.rerun()
     st.markdown("---")
     st.markdown("#### Workspace")
-    theme_name = st.selectbox("Appearance", ["Midnight", "Light"], index=0)
+    theme_name = st.selectbox("Appearance", ["Midnight", "Light"], index=0, key="ui_theme")
     st.markdown("---")
     st.markdown("#### Gemini connection")
     env_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
@@ -951,7 +852,11 @@ if result:
 
         with tabs[3]:
             st.markdown("#### Vendor dispute email")
-            email_draft = result.get("dispute_email") or ""
+            _raw_email = result.get("dispute_email")
+            if isinstance(_raw_email, dict):
+                email_draft = f"Subject: {_raw_email.get('subject', '')}\n\n{_raw_email.get('body', '')}".strip()
+            else:
+                email_draft = str(_raw_email or "")
             if email_draft:
                 st.text_area("Editable dispute draft", value=email_draft, height=360, key="dispute_email_editor")
                 st.download_button(
