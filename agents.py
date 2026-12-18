@@ -1378,10 +1378,10 @@ def _generate_narrative(
 
 
 def _numbers_are_grounded(texts: List[str], allowed: set) -> bool:
-    """Every $-amount the LLM wrote must be a known figure; otherwise we reject its prose."""
+    """Every $-amount the LLM wrote must match a known figure within rounding tolerance."""
     for text in texts:
         for amount in _amounts_in_text(text):
-            if amount not in allowed:
+            if not any(abs(amount - ok) <= 0.02 for ok in allowed):
                 return False
     return True
 
@@ -1495,9 +1495,10 @@ def run_agent_4_cfo_reporter(
                 complete = all(candidate[k] for k in ("executive_summary", "email_subject", "email_opening",
                                                       "email_closing"))
                 allowed = {round(x, 2) for x in _amounts_in_text(invoice_text)}
+                allowed.update({0.0, 100.0})
                 for fig in (total_billed, valid_payable, total_leakage):
                     if fig is not None:
-                        allowed.add(round(fig, 2))
+                        allowed.add(round(abs(fig), 2))
                 for v in violations:
                     for key in ("billed_amount", "allowed_amount", "overcharge_amount",
                                 "original_allowed_amount", "original_overcharge_amount"):
