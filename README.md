@@ -71,7 +71,7 @@ Open **[auditguard-ai.deployxa.online](https://auditguard-ai.deployxa.online/)**
 
 1. **Clone the repository**
    ```bash
-   git clone <https://github.com/code-with-rafay/auditguard-ai.git>
+   git clone  https://github.com/code-with-rafay/auditguard-ai.git
    cd auditguard-ai
    ```
 
